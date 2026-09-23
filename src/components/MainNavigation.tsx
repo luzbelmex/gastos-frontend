@@ -32,7 +32,10 @@ function MainNavigation() {
           </span>
           Gastos Frontend
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-navigation" />
+        <Navbar.Toggle
+          aria-controls="main-navigation"
+          aria-label="Abrir navegación"
+        />
         <Navbar.Collapse
           id="main-navigation"
           className="justify-content-between"

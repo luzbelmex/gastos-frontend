@@ -1,8 +1,13 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons'
+import type { FormEvent } from 'react'
 import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap'
 
 function LoginPage() {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+  }
+
   return (
     <Row className="justify-content-center py-3 py-sm-4">
       <Col md={10} lg={7} xl={5}>
@@ -28,7 +33,7 @@ function LoginPage() {
               Esta vista es demostrativa: aún no procesa credenciales reales.
             </Alert>
 
-            <Form className="space-y-4">
+            <Form className="space-y-4" onSubmit={handleSubmit}>
               <Form.Group controlId="email">
                 <Form.Label className="text-slate-200">
                   Correo electrónico
