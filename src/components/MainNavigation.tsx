@@ -1,33 +1,37 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faChartLine,
+  faMoon,
   faRightToBracket,
+  faSun,
   faWallet,
 } from '@fortawesome/free-solid-svg-icons'
-import { Container, Nav, Navbar } from 'react-bootstrap'
+import { Button, Container, Nav, Navbar } from 'react-bootstrap'
 import { NavLink } from 'react-router-dom'
 
 const navLinkClassName = ({ isActive }: { isActive: boolean }) =>
   [
-    'inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition',
-    isActive
-      ? 'bg-emerald-500 text-slate-950'
-      : 'text-slate-200 hover:bg-slate-800 hover:text-white',
+    'app-nav-link inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition',
+    isActive ? 'app-nav-link-active' : 'app-nav-link-inactive',
   ].join(' ')
 
-function MainNavigation() {
+type MainNavigationProps = {
+  theme: 'light' | 'dark'
+  onThemeChange: () => void
+}
+
+function MainNavigation({ theme, onThemeChange }: MainNavigationProps) {
+  const isDarkTheme = theme === 'dark'
+
   return (
-    <Navbar
-      expand="lg"
-      className="border-b border-slate-800 bg-slate-950/90 shadow-sm backdrop-blur"
-    >
+    <Navbar expand="lg" className="app-navbar border-b shadow-sm backdrop-blur">
       <Container>
         <Navbar.Brand
           as={NavLink}
           to="/"
-          className="flex items-center gap-2 text-lg font-semibold text-white"
+          className="app-brand flex items-center gap-2 text-lg font-semibold"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+          <span className="app-brand-icon flex h-10 w-10 items-center justify-center rounded-full">
             <FontAwesomeIcon icon={faWallet} />
           </span>
           Gastos Frontend
@@ -50,9 +54,21 @@ function MainNavigation() {
               Login
             </NavLink>
           </Nav>
+          <Button
+            variant="outline-secondary"
+            className="theme-toggle me-lg-3 rounded-pill"
+            onClick={onThemeChange}
+            aria-pressed={isDarkTheme}
+            aria-label={
+              isDarkTheme ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+            }
+          >
+            <FontAwesomeIcon icon={isDarkTheme ? faSun : faMoon} />
+            <span>{isDarkTheme ? 'Modo claro' : 'Modo oscuro'}</span>
+          </Button>
           <NavLink
             to="/login"
-            className="rounded-pill bg-success px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-emerald-400"
+            className="app-login-link rounded-pill px-4 py-2 text-center text-sm font-medium transition"
           >
             Ingresar
           </NavLink>

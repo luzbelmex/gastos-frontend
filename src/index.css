@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 
 :root {
-  color: #e2e8f0;
-  background-color: #020617;
   font-family:
     Inter,
     system-ui,
@@ -29,9 +27,154 @@ body,
 body {
   margin: 0;
   min-width: 320px;
-  background:
-    radial-gradient(circle at top, rgba(16, 185, 129, 0.16), transparent 30%),
-    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+}
+
+.app-shell {
+  --app-background: #f1f5f9;
+  --app-background-gradient: radial-gradient(
+    circle at top,
+    rgba(16, 185, 129, 0.14),
+    transparent 30%
+  );
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8fafc;
+  --app-text: #0f172a;
+  --app-muted: #475569;
+  --app-border: #cbd5e1;
+  --app-accent: #047857;
+  --app-accent-soft: #d1fae5;
+  min-height: 100vh;
+  color: var(--app-text);
+  background: var(--app-background-gradient), var(--app-background);
+}
+
+.app-shell[data-theme='dark'] {
+  --app-background: #020617;
+  --app-background-gradient: radial-gradient(
+    circle at top,
+    rgba(16, 185, 129, 0.16),
+    transparent 30%
+  );
+  --app-surface: #0f172a;
+  --app-surface-muted: #020617;
+  --app-text: #f8fafc;
+  --app-muted: #cbd5e1;
+  --app-border: #334155;
+  --app-accent: #6ee7b7;
+  --app-accent-soft: rgba(16, 185, 129, 0.14);
+}
+
+.app-navbar,
+.app-card {
+  color: var(--app-text);
+  background-color: var(--app-surface);
+  border-color: var(--app-border) !important;
+}
+
+.app-navbar {
+  background-color: color-mix(in srgb, var(--app-surface) 92%, transparent);
+}
+
+.app-brand,
+.app-heading {
+  color: var(--app-text) !important;
+}
+
+.app-brand-icon,
+.app-feature-icon {
+  color: var(--app-accent);
+  background-color: var(--app-accent-soft);
+}
+
+.app-muted,
+.app-list-item {
+  color: var(--app-muted) !important;
+}
+
+.app-accent {
+  color: var(--app-accent);
+}
+
+.app-inset {
+  background-color: var(--app-surface-muted);
+  border-color: var(--app-border) !important;
+}
+
+.app-list-item {
+  background-color: transparent !important;
+  border-color: var(--app-border) !important;
+}
+
+.app-nav-link-inactive {
+  color: var(--app-muted);
+}
+
+.app-nav-link-inactive:hover {
+  color: var(--app-text);
+  background-color: var(--app-surface-muted);
+}
+
+.app-nav-link-active,
+.app-primary-link,
+.app-login-link,
+.app-submit-button {
+  color: #ffffff;
+  background-color: #059669;
+}
+
+.app-nav-link-active:hover,
+.app-primary-link:hover,
+.app-login-link:hover,
+.app-submit-button:hover {
+  color: #ffffff;
+  background-color: #047857;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.app-secondary-button {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.app-secondary-button:hover,
+.theme-toggle:hover {
+  color: var(--app-text);
+  background-color: var(--app-surface-muted);
+  border-color: var(--app-border);
+}
+
+.app-alert {
+  color: #065f46;
+  background-color: #d1fae5;
+}
+
+.app-label {
+  color: var(--app-text);
+}
+
+.app-input {
+  color: var(--app-text);
+  background-color: var(--app-surface-muted);
+  border-color: var(--app-border);
+}
+
+.app-input:focus {
+  color: var(--app-text);
+  background-color: var(--app-surface-muted);
+  border-color: #10b981;
+}
+
+.app-shell[data-theme='dark'] .app-alert {
+  color: #d1fae5;
+  background-color: rgba(16, 185, 129, 0.14);
 }
 
 a {
@@ -50,4 +193,8 @@ a {
 
 .form-control::placeholder {
   color: #64748b;
+}
+
+.app-shell[data-theme='dark'] .form-control::placeholder {
+  color: #94a3b8;
 }

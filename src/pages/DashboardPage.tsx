@@ -30,7 +30,7 @@ const overviewCards = [
 function DashboardPage() {
   return (
     <div className="space-y-4 sm:space-y-5">
-      <Card className="overflow-hidden border-0 bg-slate-900 text-white shadow-lg shadow-emerald-950/30">
+      <Card className="app-card overflow-hidden border-0 shadow-lg">
         <Card.Body className="p-4 p-sm-5 lg:p-5">
           <Row className="g-4 align-items-center">
             <Col lg={7}>
@@ -40,10 +40,10 @@ function DashboardPage() {
               >
                 Plataforma personal de gastos
               </Badge>
-              <h1 className="mb-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h1 className="app-heading mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                 Tu dashboard inicial para entender mejor tus finanzas mes a mes.
               </h1>
-              <p className="mb-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+              <p className="app-muted mb-4 max-w-2xl text-base sm:text-lg">
                 Esta primera versión del frontend prioriza una navegación
                 limpia, responsive y lista para conectar con tu API cuando
                 definas la lógica de autenticación y gestión de gastos.
@@ -51,15 +51,15 @@ function DashboardPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/login"
-                  className="inline-flex items-center justify-center rounded-full bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-emerald-400"
+                  className="app-primary-link inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition"
                 >
                   Ir a login
                 </Link>
                 <Button
                   as="a"
                   href={apiBaseUrl}
-                  variant="outline-light"
-                  className="rounded-pill px-4"
+                  variant="outline-secondary"
+                  className="app-secondary-button rounded-pill px-4"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -68,31 +68,31 @@ function DashboardPage() {
               </div>
             </Col>
             <Col lg={5}>
-              <div className="rounded-4 border border-emerald-400/20 bg-slate-950/70 p-4">
+              <div className="app-inset rounded-4 border p-4">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-300">
+                  <div className="app-feature-icon flex h-12 w-12 items-center justify-center rounded-3xl">
                     <FontAwesomeIcon icon={faShieldHeart} size="lg" />
                   </div>
                   <div>
-                    <p className="mb-1 text-sm uppercase tracking-[0.2em] text-emerald-300">
+                    <p className="app-accent mb-1 text-sm uppercase tracking-[0.2em]">
                       Configuración actual
                     </p>
-                    <h2 className="mb-0 text-xl font-semibold text-white">
+                    <h2 className="app-heading mb-0 text-xl font-semibold">
                       Frontend preparado
                     </h2>
                   </div>
                 </div>
                 <ListGroup variant="flush">
-                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                  <ListGroup.Item className="app-list-item px-0">
                     React + TypeScript con Vite
                   </ListGroup.Item>
-                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                  <ListGroup.Item className="app-list-item px-0">
                     Router listo para crecer por módulos
                   </ListGroup.Item>
-                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                  <ListGroup.Item className="app-list-item px-0">
                     Tailwind + React Bootstrap coexistiendo sin conflicto
                   </ListGroup.Item>
-                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                  <ListGroup.Item className="app-list-item px-0">
                     Axios centralizado con variables de entorno
                   </ListGroup.Item>
                 </ListGroup>
@@ -105,15 +105,15 @@ function DashboardPage() {
       <Row className="g-4">
         {overviewCards.map(({ title, text, icon }) => (
           <Col key={title} md={6} xl={4}>
-            <Card className="h-100 border-slate-800 bg-slate-900/80 text-white shadow-sm">
+            <Card className="app-card h-100 shadow-sm">
               <Card.Body className="p-4">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-300">
+                <div className="app-feature-icon mb-3 flex h-12 w-12 items-center justify-center rounded-3xl">
                   <FontAwesomeIcon icon={icon} />
                 </div>
-                <Card.Title className="mb-3 text-xl font-semibold text-white">
+                <Card.Title className="app-heading mb-3 text-xl font-semibold">
                   {title}
                 </Card.Title>
-                <Card.Text className="mb-0 text-slate-300">{text}</Card.Text>
+                <Card.Text className="app-muted mb-0">{text}</Card.Text>
               </Card.Body>
             </Card>
           </Col>
