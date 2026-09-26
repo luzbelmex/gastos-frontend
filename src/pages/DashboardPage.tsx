@@ -1,125 +1,126 @@
-import { Row, Col, Card, Button, ListGroup } from 'react-bootstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWallet, faArrowTrendUp, faPiggyBank } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faArrowTrendUp,
+  faBullseye,
+  faChartPie,
+  faShieldHeart,
+} from '@fortawesome/free-solid-svg-icons'
+import { Badge, Button, Card, Col, ListGroup, Row } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
+import { apiBaseUrl } from '../api/http.ts'
+
+const overviewCards = [
+  {
+    title: 'Control mensual claro',
+    text: 'Visualiza tus ingresos, gastos y metas con una vista simple desde el inicio.',
+    icon: faChartPie,
+  },
+  {
+    title: 'Seguimiento de hábitos',
+    text: 'Identifica patrones y detecta oportunidades de ahorro con rapidez.',
+    icon: faArrowTrendUp,
+  },
+  {
+    title: 'Base lista para crecer',
+    text: 'El frontend queda preparado para conectar autenticación, categorías y reportes.',
+    icon: faBullseye,
+  },
+]
 
 function DashboardPage() {
   return (
-    <div className="min-h-screen bg-slate-100 p-4 md:p-8">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-6 flex items-center justify-between rounded-2xl bg-white p-4 shadow-sm">
-          <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Dashboard</p>
-            <h1 className="text-2xl font-bold text-slate-800">Mis gastos</h1>
-          </div>
-          <Button variant="primary">+ Nuevo gasto</Button>
-        </header>
-
-        <Row className="g-4 mb-4">
-          <Col md={4}>
-            <Card className="shadow-sm border-0">
-              <Card.Body>
-                <div className="d-flex align-items-center justify-content-between">
-                  <div>
-                    <span className="text-muted">Balance</span>
-                    <h3 className="mt-2 mb-0">$12,450</h3>
-                  </div>
-                  <div className="rounded-2 bg-primary-subtle p-3 text-primary">
-                    <FontAwesomeIcon icon={faWallet} size="lg" />
-                  </div>
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card className="shadow-sm border-0">
-              <Card.Body>
-                <div className="d-flex align-items-center justify-content-between">
-                  <div>
-                    <span className="text-muted">Ingresos</span>
-                    <h3 className="mt-2 mb-0">$18,200</h3>
-                  </div>
-                  <div className="rounded-2 bg-success-subtle p-3 text-success">
-                    <FontAwesomeIcon icon={faArrowTrendUp} size="lg" />
-                  </div>
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card className="shadow-sm border-0">
-              <Card.Body>
-                <div className="d-flex align-items-center justify-content-between">
-                  <div>
-                    <span className="text-muted">Ahorro</span>
-                    <h3 className="mt-2 mb-0">$5,750</h3>
-                  </div>
-                  <div className="rounded-2 bg-warning-subtle p-3 text-warning">
-                    <FontAwesomeIcon icon={faPiggyBank} size="lg" />
-                  </div>
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-
-        <Row className="g-4">
-          <Col lg={8}>
-            <Card className="border-0 shadow-sm">
-              <Card.Header className="bg-white border-0 py-3">
-                <h5 className="mb-0">Últimos movimientos</h5>
-              </Card.Header>
-              <ListGroup variant="flush">
-                <ListGroup.Item className="d-flex justify-content-between align-items-center">
-                  <div>
-                    <strong>Supermercado</strong>
-                    <div className="text-muted small">Hoy</div>
-                  </div>
-                  <span className="text-danger fw-semibold">-$420.00</span>
-                </ListGroup.Item>
-                <ListGroup.Item className="d-flex justify-content-between align-items-center">
-                  <div>
-                    <strong>Salario</strong>
-                    <div className="text-muted small">Ayer</div>
-                  </div>
-                  <span className="text-success fw-semibold">+$3,500.00</span>
-                </ListGroup.Item>
-                <ListGroup.Item className="d-flex justify-content-between align-items-center">
-                  <div>
-                    <strong>Internet</strong>
-                    <div className="text-muted small">03 Sep</div>
-                  </div>
-                  <span className="text-danger fw-semibold">-$299.00</span>
-                </ListGroup.Item>
-              </ListGroup>
-            </Card>
-          </Col>
-
-          <Col lg={4}>
-            <Card className="border-0 shadow-sm">
-              <Card.Header className="bg-white border-0 py-3">
-                <h5 className="mb-0">Resumen</h5>
-              </Card.Header>
-              <Card.Body>
-                <div className="mb-3">
-                  <small className="text-muted">Gastos del mes</small>
-                  <p className="fw-bold fs-4 mb-0">$5,620</p>
-                </div>
-                <div className="mb-3">
-                  <small className="text-muted">Meta de ahorro</small>
-                  <p className="fw-bold fs-4 mb-0">68%</p>
-                </div>
-                <Button variant="outline-primary" className="w-100">
-                  Ver reportes
+    <div className="space-y-4 sm:space-y-5">
+      <Card className="overflow-hidden border-0 bg-slate-900 text-white shadow-lg shadow-emerald-950/30">
+        <Card.Body className="p-4 p-sm-5 lg:p-5">
+          <Row className="g-4 align-items-center">
+            <Col lg={7}>
+              <Badge
+                bg="success"
+                className="mb-3 rounded-pill px-3 py-2 text-uppercase"
+              >
+                Plataforma personal de gastos
+              </Badge>
+              <h1 className="mb-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Tu dashboard inicial para entender mejor tus finanzas mes a mes.
+              </h1>
+              <p className="mb-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+                Esta primera versión del frontend prioriza una navegación
+                limpia, responsive y lista para conectar con tu API cuando
+                definas la lógica de autenticación y gestión de gastos.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center rounded-full bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-emerald-400"
+                >
+                  Ir a login
+                </Link>
+                <Button
+                  as="a"
+                  href={apiBaseUrl}
+                  variant="outline-light"
+                  className="rounded-pill px-4"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ver base de API configurada
                 </Button>
+              </div>
+            </Col>
+            <Col lg={5}>
+              <div className="rounded-4 border border-emerald-400/20 bg-slate-950/70 p-4">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-300">
+                    <FontAwesomeIcon icon={faShieldHeart} size="lg" />
+                  </div>
+                  <div>
+                    <p className="mb-1 text-sm uppercase tracking-[0.2em] text-emerald-300">
+                      Configuración actual
+                    </p>
+                    <h2 className="mb-0 text-xl font-semibold text-white">
+                      Frontend preparado
+                    </h2>
+                  </div>
+                </div>
+                <ListGroup variant="flush">
+                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                    React + TypeScript con Vite
+                  </ListGroup.Item>
+                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                    Router listo para crecer por módulos
+                  </ListGroup.Item>
+                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                    Tailwind + React Bootstrap coexistiendo sin conflicto
+                  </ListGroup.Item>
+                  <ListGroup.Item className="border-slate-800 bg-transparent px-0 text-slate-300">
+                    Axios centralizado con variables de entorno
+                  </ListGroup.Item>
+                </ListGroup>
+              </div>
+            </Col>
+          </Row>
+        </Card.Body>
+      </Card>
+
+      <Row className="g-4">
+        {overviewCards.map(({ title, text, icon }) => (
+          <Col key={title} md={6} xl={4}>
+            <Card className="h-100 border-slate-800 bg-slate-900/80 text-white shadow-sm">
+              <Card.Body className="p-4">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/10 text-emerald-300">
+                  <FontAwesomeIcon icon={icon} />
+                </div>
+                <Card.Title className="mb-3 text-xl font-semibold text-white">
+                  {title}
+                </Card.Title>
+                <Card.Text className="mb-0 text-slate-300">{text}</Card.Text>
               </Card.Body>
             </Card>
           </Col>
-        </Row>
-      </div>
+        ))}
+      </Row>
     </div>
-  );
+  )
 }
 
-export default DashboardPage;
+export default DashboardPage
