@@ -1,0 +1,13 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags: [raspberry]
+  resource_group: produccion
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - sudo -u apps -H /usr/local/bin/deploy-gastos-frontend.sh
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
