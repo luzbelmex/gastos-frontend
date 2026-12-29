@@ -10,9 +10,18 @@ export type MonthlyTableProps = {
   items: Array<MonthlyEntry>
   sections?: MonthlySections
   onEdit?: (index: number) => void
+  onPaidChange: (index: number, paid: boolean) => void
+  savingPaid: boolean
 }
 
-function MonthlyTable({ title, items, sections, onEdit }: MonthlyTableProps) {
+function MonthlyTable({
+  title,
+  items,
+  sections,
+  onEdit,
+  onPaidChange,
+  savingPaid,
+}: MonthlyTableProps) {
   return (
     <section aria-labelledby="monthly-table-heading">
       <h2
@@ -42,7 +51,15 @@ function MonthlyTable({ title, items, sections, onEdit }: MonthlyTableProps) {
                   <td>{formatDisplayDate(item.fecha)}</td>
                   <td>
                     <div className="flex justify-center">
-                      <Form.Check type="checkbox" />
+                      <Form.Check
+                        type="checkbox"
+                        aria-label={`Pagado: ${item.concepto}`}
+                        checked={item.pagado === true}
+                        disabled={savingPaid}
+                        onChange={(event) =>
+                          onPaidChange(index, event.currentTarget.checked)
+                        }
+                      />
                     </div>
                   </td>
                   {onEdit && (
@@ -51,6 +68,7 @@ function MonthlyTable({ title, items, sections, onEdit }: MonthlyTableProps) {
                         <Button
                           size="sm"
                           variant="outline-primary"
+                          disabled={savingPaid}
                           onClick={() => onEdit(index)}
                         >
                           <FontAwesomeIcon icon={faPenToSquare} />
@@ -66,7 +84,7 @@ function MonthlyTable({ title, items, sections, onEdit }: MonthlyTableProps) {
             ) : (
               <tr>
                 <td
-                  colSpan={onEdit ? 4 : 3}
+                  colSpan={onEdit ? 5 : 4}
                   className="app-muted text-center py-4"
                 >
                   Sin movimientos cargados todavía.

@@ -3,14 +3,20 @@ import { Alert, Spinner } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
 import { getMonth, type MonthlyRecord } from '../api/months'
 import MonthlyPageLayout from '../components/MonthlyPageLayout'
+import { useNotifications } from '../notifications/useNotifications'
 
-function MonthlyPage() {
-  const { year, month: monthSlug } = useParams()
+function MonthlyPageContent({
+  year,
+  monthSlug,
+}: {
+  year: string
+  monthSlug: string
+}) {
   const [month, setMonth] = useState<MonthlyRecord>()
   const [error, setError] = useState('')
+  const { notify } = useNotifications()
 
   useEffect(() => {
-    if (!year || !monthSlug) return
     let active = true
     Promise.resolve().then(() => {
       if (!active) return
@@ -42,7 +48,31 @@ function MonthlyPage() {
       </div>
     )
   }
-  return <MonthlyPageLayout month={month} onSaved={setMonth} />
+  const refreshAfterSave = async (saved: MonthlyRecord) => {
+    setMonth(saved)
+    try {
+      setMonth(await getMonth(year, monthSlug))
+    } catch {
+      notify(
+        'info',
+        'Los cambios se guardaron, pero no se pudo volver a consultar el mes.'
+      )
+    }
+  }
+
+  return <MonthlyPageLayout month={month} onSaved={refreshAfterSave} />
+}
+
+function MonthlyPage() {
+  const { year, month: monthSlug } = useParams()
+  if (!year || !monthSlug) return null
+  return (
+    <MonthlyPageContent
+      key={`${year}/${monthSlug}`}
+      year={year}
+      monthSlug={monthSlug}
+    />
+  )
 }
 
 export default MonthlyPage

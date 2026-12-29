@@ -4,6 +4,7 @@ export type MonthlyEntry = {
   concepto: string
   cantidad: number | null
   fecha: string
+  pagado?: boolean
 }
 
 export type MonthlySections = {

@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { Button, Card } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import type { MonthlyRecord, PaycheckSummary } from '../api/months'
+import {
+  updateMonth,
+  type MonthlyRecord,
+  type PaycheckSummary,
+} from '../api/months'
+import { getApiErrorMessage } from '../api/errors'
+import { useNotifications } from '../notifications/useNotifications'
 import { formatDisplayDate } from '../utils/date'
 import MonthlyTable from './MonthlyTable'
 import MovementModal from './forms/MovementModal'
@@ -16,12 +22,14 @@ import {
 
 type MonthlyPageLayoutProps = {
   month: MonthlyRecord
-  onSaved: (month: MonthlyRecord) => void
+  onSaved: (month: MonthlyRecord) => Promise<void>
 }
 
 function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
   const paychecks = month.paychecks ?? []
   const [showMovementForm, setShowMovementForm] = useState(false)
+  const [savingPaid, setSavingPaid] = useState(false)
+  const { notify } = useNotifications()
   const [editingMovementIndex, setEditingMovementIndex] = useState<
     number | undefined
   >()
@@ -31,6 +39,29 @@ function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
   >()
   const formatMoney = (value: number) =>
     value.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' })
+
+  const changePaid = async (index: number, pagado: boolean) => {
+    setSavingPaid(true)
+    try {
+      const saved = await updateMonth({
+        ...month,
+        entries: month.entries.map((entry, entryIndex) =>
+          entryIndex === index ? { ...entry, pagado } : entry
+        ),
+      })
+      await onSaved(saved)
+    } catch (error) {
+      notify(
+        'danger',
+        getApiErrorMessage(
+          error,
+          'No fue posible actualizar el estado de pago.'
+        )
+      )
+    } finally {
+      setSavingPaid(false)
+    }
+  }
   return (
     <article className="mx-auto max-w-6xl space-y-4">
       <header className="d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -43,7 +74,10 @@ function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
           </h1>
         </div>
         <div className="d-flex gap-2">
-          <Button onClick={() => setShowMovementForm(true)}>
+          <Button
+            disabled={savingPaid}
+            onClick={() => setShowMovementForm(true)}
+          >
             <FontAwesomeIcon icon={faPlus} /> Agregar movimiento
           </Button>
           <Button
@@ -68,6 +102,8 @@ function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
                 title={`Movimientos de ${month.title}`}
                 items={month.entries}
                 sections={month.sections}
+                savingPaid={savingPaid}
+                onPaidChange={changePaid}
                 onEdit={(index) => {
                   setEditingMovementIndex(index)
                   setShowMovementForm(true)

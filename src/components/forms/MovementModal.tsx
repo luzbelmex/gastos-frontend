@@ -11,7 +11,7 @@ type MovementModalProps = {
   month: MonthlyRecord
   editingIndex?: number
   onHide: () => void
-  onSaved: (month: MonthlyRecord) => void
+  onSaved: (month: MonthlyRecord) => Promise<void>
 }
 
 function numberOrUndefined(value: string) {
@@ -88,6 +88,7 @@ function MovementModal({
         concepto: concepto.trim(),
         cantidad: Number(cantidad),
         fecha,
+        pagado: editingEntry?.pagado ?? false,
       }
       const entries =
         editingIndex === undefined
@@ -100,7 +101,7 @@ function MovementModal({
         entries,
         sections,
       })
-      onSaved(saved)
+      await onSaved(saved)
       notify(
         'success',
         editingIndex === undefined
@@ -121,7 +122,9 @@ function MovementModal({
   return (
     <AppModal
       show={show}
-      onHide={handleHide}
+      onHide={() => {
+        if (!saving) handleHide()
+      }}
       title={
         editingIndex === undefined ? 'Agregar movimiento' : 'Editar movimiento'
       }

@@ -16,7 +16,7 @@ type PayrollConfigModalProps = {
   month: MonthlyRecord
   paycheck?: PaycheckSummary
   onHide: () => void
-  onSaved: (month: MonthlyRecord) => void
+  onSaved: (month: MonthlyRecord) => Promise<void>
 }
 
 function PayrollConfigModal({
@@ -49,7 +49,7 @@ function PayrollConfigModal({
       const saved = paycheck
         ? await updatePaycheck(month, paycheck.id, input)
         : await createPaycheck(month, input)
-      onSaved(saved)
+      await onSaved(saved)
       notify('success', 'Pago de nómina guardado correctamente.')
       onHide()
     } catch (error) {
@@ -65,7 +65,9 @@ function PayrollConfigModal({
   return (
     <AppModal
       show={show}
-      onHide={onHide}
+      onHide={() => {
+        if (!saving) onHide()
+      }}
       title={paycheck ? 'Editar pago de nómina' : 'Agregar pago de nómina'}
     >
       <Form noValidate validated={validated} onSubmit={submit}>
