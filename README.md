@@ -4,13 +4,15 @@ Frontend inicial para una plataforma personal de control de gastos mensuales. El
 
 ## Requisitos
 
-- Node.js 20+
-- npm 10+
+- Node.js 26.x (la versión verificada está en `.nvmrc`)
+- npm incluido con Node.js
 
 ## Instalación
 
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 ```
 
 ## Variables de entorno
