@@ -1,124 +1,139 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faArrowTrendUp,
-  faBullseye,
-  faChartPie,
-  faShieldHeart,
-} from '@fortawesome/free-solid-svg-icons'
-import { Badge, Button, Card, Col, ListGroup, Row } from 'react-bootstrap'
+import { useEffect, useState } from 'react'
+import { Alert, Badge, Button, Card, Col, Row, Spinner } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import { apiBaseUrl } from '../api/http.ts'
-
-const overviewCards = [
-  {
-    title: 'Control mensual claro',
-    text: 'Visualiza tus ingresos, gastos y metas con una vista simple desde el inicio.',
-    icon: faChartPie,
-  },
-  {
-    title: 'Seguimiento de hábitos',
-    text: 'Identifica patrones y detecta oportunidades de ahorro con rapidez.',
-    icon: faArrowTrendUp,
-  },
-  {
-    title: 'Base lista para crecer',
-    text: 'El frontend queda preparado para conectar autenticación, categorías y reportes.',
-    icon: faBullseye,
-  },
-]
+import {
+  getMonths,
+  getSupportingData,
+  type MonthSummary,
+  type SupportingData,
+} from '../api/months'
+import AnnualPayments from '../components/AnnualPayments'
+import CardControl from '../components/CardControl'
+import CreateMonthModal from '../components/forms/CreateMonthModal'
 
 function DashboardPage() {
+  const [months, setMonths] = useState<MonthSummary[]>([])
+  const [supporting, setSupporting] = useState<SupportingData>()
+  const [error, setError] = useState('')
+  const [showCreateMonth, setShowCreateMonth] = useState(false)
+
+  useEffect(() => {
+    Promise.all([getMonths(), getSupportingData()])
+      .then(([loadedMonths, loadedSupporting]) => {
+        setMonths(loadedMonths)
+        setSupporting(loadedSupporting)
+      })
+      .catch(() =>
+        setError(
+          'No se pudieron cargar los datos. Confirma que el backend está disponible y que VITE_API_KEY coincide.'
+        )
+      )
+  }, [])
+
+  if (error) return <Alert variant="danger">{error}</Alert>
+  if (!supporting) {
+    return (
+      <div className="py-5 text-center">
+        <Spinner animation="border" />{' '}
+        <span className="ms-2">Cargando dashboard…</span>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-4 sm:space-y-5">
-      <Card className="app-card overflow-hidden border-0 shadow-lg">
-        <Card.Body className="p-4 p-sm-5 lg:p-5">
-          <Row className="g-4 align-items-center">
-            <Col lg={7}>
-              <Badge
-                bg="success"
-                className="mb-3 rounded-pill px-3 py-2 text-uppercase"
-              >
-                Plataforma personal de gastos
-              </Badge>
-              <h1 className="app-heading mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Tu dashboard inicial para entender mejor tus finanzas mes a mes.
-              </h1>
-              <p className="app-muted mb-4 max-w-2xl text-base sm:text-lg">
-                Esta primera versión del frontend prioriza una navegación
-                limpia, responsive y lista para conectar con tu API cuando
-                definas la lógica de autenticación y gestión de gastos.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/login"
-                  className="app-primary-link inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition"
-                >
-                  Ir a login
-                </Link>
-                <Button
-                  as="a"
-                  href={apiBaseUrl}
-                  variant="outline-secondary"
-                  className="app-secondary-button rounded-pill px-4"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Ver base de API configurada
-                </Button>
-              </div>
-            </Col>
-            <Col lg={5}>
-              <div className="app-inset rounded-4 border p-4">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="app-feature-icon flex h-12 w-12 items-center justify-center rounded-3xl">
-                    <FontAwesomeIcon icon={faShieldHeart} size="lg" />
-                  </div>
-                  <div>
-                    <p className="app-accent mb-1 text-sm uppercase tracking-[0.2em]">
-                      Configuración actual
-                    </p>
-                    <h2 className="app-heading mb-0 text-xl font-semibold">
-                      Frontend preparado
-                    </h2>
-                  </div>
-                </div>
-                <ListGroup variant="flush">
-                  <ListGroup.Item className="app-list-item px-0">
-                    React + TypeScript con Vite
-                  </ListGroup.Item>
-                  <ListGroup.Item className="app-list-item px-0">
-                    Router listo para crecer por módulos
-                  </ListGroup.Item>
-                  <ListGroup.Item className="app-list-item px-0">
-                    Tailwind + React Bootstrap coexistiendo sin conflicto
-                  </ListGroup.Item>
-                  <ListGroup.Item className="app-list-item px-0">
-                    Axios centralizado con variables de entorno
-                  </ListGroup.Item>
-                </ListGroup>
-              </div>
-            </Col>
-          </Row>
+      <Card className="app-card border-0 shadow-lg">
+        <Card.Body className="p-4 p-sm-5">
+          <Badge bg="success" className="mb-3 rounded-pill px-3 py-2">
+            Plataforma personal de gastos
+          </Badge>
+          <h1 className="app-heading mb-2 text-3xl font-semibold">
+            Meses y planeación
+          </h1>
+          <p className="app-muted mb-0">
+            Los datos pertenecen a tu cuenta y se cargan desde la API.
+          </p>
+          <div className="mt-4 d-flex flex-wrap gap-2">
+            <Button onClick={() => setShowCreateMonth(true)}>
+              Agregar mes
+            </Button>
+            <Link to="/pagos-mensuales" className="btn btn-primary">
+              Ver pagos mensuales
+            </Link>
+            <Link to="/pagos-anuales" className="btn btn-outline-primary">
+              Ver pagos anuales
+            </Link>
+            <Link to="/control-tarjetas" className="btn btn-outline-primary">
+              Ver control de tarjetas
+            </Link>
+          </div>
         </Card.Body>
       </Card>
 
-      <Row className="g-4">
-        {overviewCards.map(({ title, text, icon }) => (
-          <Col key={title} md={6} xl={4}>
-            <Card className="app-card h-100 shadow-sm">
-              <Card.Body className="p-4">
-                <div className="app-feature-icon mb-3 flex h-12 w-12 items-center justify-center rounded-3xl">
-                  <FontAwesomeIcon icon={icon} />
-                </div>
-                <Card.Title className="app-heading mb-3 text-xl font-semibold">
-                  {title}
-                </Card.Title>
-                <Card.Text className="app-muted mb-0">{text}</Card.Text>
-              </Card.Body>
-            </Card>
+      <section aria-labelledby="months-heading">
+        <h2
+          id="months-heading"
+          className="app-heading mb-3 text-2xl font-semibold"
+        >
+          Meses disponibles
+        </h2>
+        {!months.length ? (
+          <Alert variant="info">
+            No hay meses todavía. Agrega el primero para comenzar.
+          </Alert>
+        ) : (
+          <Row className="g-3">
+            {months.map((month) => (
+              <Col key={`${month.year}-${month.month}`} sm={6} lg={4}>
+                <Link
+                  to={`/mes/${month.year}/${month.slug.split('-')[0]}`}
+                  className="app-month-link d-block rounded-3 p-3"
+                >
+                  <strong>{month.title}</strong>
+                  <span>{month.entryCount} movimiento(s)</span>
+                </Link>
+              </Col>
+            ))}
+          </Row>
+        )}
+      </section>
+      <section aria-labelledby="planning-heading">
+        <h2
+          id="planning-heading"
+          className="app-heading mb-3 text-2xl font-semibold"
+        >
+          Planeación
+        </h2>
+        <Row className="g-4">
+          <Col lg={6}>
+            <AnnualPayments rows={supporting.annualPayments} />
           </Col>
-        ))}
-      </Row>
+          <Col lg={6}>
+            <CardControl rows={supporting.cardControl} />
+          </Col>
+        </Row>
+      </section>
+      <CreateMonthModal
+        show={showCreateMonth}
+        onHide={() => setShowCreateMonth(false)}
+        onCreated={(record) =>
+          setMonths((current) =>
+            [
+              ...current,
+              {
+                year: record.year,
+                month: record.month,
+                slug: record.slug,
+                title: record.title,
+                entryCount: record.entries.length,
+              },
+            ].sort(
+              (left, right) =>
+                left.year - right.year || left.month - right.month
+            )
+          )
+        }
+      />
     </div>
   )
 }
