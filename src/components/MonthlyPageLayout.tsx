@@ -162,7 +162,7 @@ function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
                       </dl>
                       {!paycheck.hasNextPayday && (
                         <span className="app-muted mt-2 d-block small">
-                          Hasta fin de mes
+                          Ciclo estimado de 14 días
                         </span>
                       )}
                     </section>
