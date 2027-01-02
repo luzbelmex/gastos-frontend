@@ -2,6 +2,8 @@
 
 Aplicación para registrar gastos, controlar qué pagos están pendientes y ver cuánto te queda de cada sueldo.
 
+El código de este repositorio se distribuye bajo la [licencia MIT](LICENSE).
+
 ## Manual de usuario
 
 ### 1. Entra a tu cuenta
