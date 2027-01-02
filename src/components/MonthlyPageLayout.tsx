@@ -153,8 +153,12 @@ function MonthlyPageLayout({ month, onSaved }: MonthlyPageLayoutProps) {
                         </div>
                       </div>
                       <dl className="app-summary-grid mb-0 mt-2 small">
-                        <dt>Pago</dt>
+                        <dt>Salario</dt>
                         <dd>{formatMoney(paycheck.amount)}</dd>
+                        <dt>Total de movimientos</dt>
+                        <dd>
+                          {formatMoney(paycheck.amount - paycheck.remaining)}
+                        </dd>
                         <dt>Por pagar</dt>
                         <dd>{formatMoney(paycheck.totalDue)}</dd>
                         <dt>Sobra</dt>
